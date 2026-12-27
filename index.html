@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#170e18">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Un piccolo gioco di ricordi, solo per Betta.">
+  <title>Per Betta · Memory</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232d1528'/%3E%3Cpath d='M32 50S8 36 8 21c0-14 17-17 24-5 7-12 24-9 24 5 0 15-24 29-24 29Z' fill='%23f8bdc4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <audio id="song" src="risk-it-all.mp3" preload="metadata" loop playsinline></audio>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#" id="homeLink" aria-label="Per Betta, torna all'inizio"><span class="brand-icon" aria-hidden="true">♥</span><span>Per Betta<span class="brand-dot">.</span></span></a>
+      <button class="music-control" id="musicButton" type="button" aria-pressed="false" aria-label="Attiva la musica">
+        <span class="music-symbol" aria-hidden="true">♫</span><span class="music-info"><strong>Risk It All</strong><small>Bruno Mars</small></span><span class="music-state" id="musicState" aria-hidden="true">Play</span>
+      </button>
+    </header>
+
+    <main>
+      <section id="intro" class="screen intro" aria-labelledby="introTitle">
+        <div class="intro-text">
+          <div class="tiny-heart" aria-hidden="true">♥</div>
+          <h1 id="introTitle">Il nostro<br><em>memory.</em></h1>
+          <p>Tra queste carte ci sono alcuni dei nostri ricordi più belli. Trova tutte le coppie e scopri la sorpresa che ti aspetta.</p>
+          <button type="button" id="startButton" class="primary-button">Inizia a giocare <span aria-hidden="true">→</span></button>
+          <div class="intro-detail"><span>10 ricordi</span><span class="dot"></span><span>20 carte</span><span class="dot"></span><span>1 sorpresa</span></div>
+        </div>
+        <div class="photo-composition" aria-hidden="true">
+          <figure class="polaroid polaroid-back"><img src="photo-03.webp" alt=""><figcaption>noi.</figcaption></figure>
+          <figure class="polaroid polaroid-middle"><img src="photo-07.webp" alt=""><figcaption>♥</figcaption></figure>
+          <figure class="polaroid polaroid-main"><img src="photo-04.webp" alt=""><figcaption>sempre tu.</figcaption></figure>
+          <span class="photo-note" aria-hidden="true">un ricordo alla volta.</span>
+        </div>
+      </section>
+
+      <section id="game" class="screen game" hidden aria-labelledby="gameTitle">
+        <div class="game-top">
+          <div>
+            <h1 id="gameTitle" tabindex="-1">Trova le coppie<span class="brand-dot">.</span></h1>
+            <p>Gira due carte e riconosci i nostri ricordi.</p>
+          </div>
+          <button class="text-button" type="button" id="restartButton">↻ Ricomincia</button>
+        </div>
+        <div class="game-toolbar">
+          <div class="progress-block">
+            <div class="progress-label"><span>Coppie trovate</span><strong><span id="pairCount">0</span> / 10</strong></div>
+            <div class="progress-track" role="progressbar" aria-label="Coppie trovate" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress"><div id="progressFill"></div></div>
+          </div>
+          <div class="moves"><span>Tentativi</span><strong id="moveCount">0</strong></div>
+        </div>
+        <div class="board" id="board" aria-label="Carte del memory"></div>
+        <p id="status" class="game-status" role="status" aria-live="polite">Scegli una carta per iniziare.</p>
+      </section>
+
+      <section id="victory" class="screen victory" hidden aria-labelledby="victoryTitle">
+        <div class="victory-collage" aria-hidden="true">
+          <figure class="win-photo win-left"><img src="photo-05.webp" alt=""></figure>
+          <figure class="win-photo win-center"><img src="photo-07.webp" alt=""><figcaption>♥</figcaption></figure>
+          <figure class="win-photo win-right"><img src="photo-03.webp" alt=""></figure>
+        </div>
+        <p class="victory-kicker">Tutti i ricordi ritrovati</p>
+        <h1 id="victoryTitle" tabindex="-1">HAI VINTO<span>!</span></h1>
+        <p class="victory-message">Scrivimi su WhatsApp e dimmi...<br><strong>cosa pensi di aver vinto?</strong></p>
+        <a class="primary-button whatsapp" id="whatsappLink" href="https://wa.me/?text=Ho%20vinto%20il%20memory%21%20Secondo%20me%20ho%20vinto...%20" target="_blank" rel="noopener noreferrer">Scrivimi su WhatsApp <span aria-hidden="true">↗</span></a>
+        <button type="button" id="againButton" class="text-button again">Gioca di nuovo</button>
+      </section>
+    </main>
+    <footer>Fatto con <span aria-label="amore">♥</span> per te.</footer>
+  </div>
+  <div id="confetti" aria-hidden="true"></div>
+</body>
+</html>
